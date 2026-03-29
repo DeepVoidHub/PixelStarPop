@@ -1,0 +1,138 @@
+/* ==========================================
+   RETRO THEME CSS - Classic 1990s Arcade Style
+   ========================================== */
+
+/* Import retro pixel fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* Hide scrollbars globally across all browsers */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+/* Explicit utility class for components that need it */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================
+   RETRO TYPOGRAPHY
+   ========================================== */
+
+/* Primary retro pixel font */
+.retro-font {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: auto;
+  font-smooth: never;
+}
+
+/* Secondary retro font (more readable) */
+.retro-font-alt {
+  font-family: 'VT323', 'Lucida Console', monospace;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   RETRO UI COMPONENTS
+   ========================================== */
+
+/* Retro button style */
+.retro-btn {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  background: #4444AA;
+  color: #FFFFFF;
+  border: 4px solid #6666CC;
+  border-right-color: #222266;
+  border-bottom-color: #222266;
+  padding: 8px 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: all 0.1s ease;
+}
+
+.retro-btn:hover {
+  background: #5555BB;
+}
+
+.retro-btn:active {
+  border-color: #222266;
+  border-right-color: #6666CC;
+  border-bottom-color: #6666CC;
+  transform: translate(2px, 2px);
+}
+
+/* Retro panel/container */
+.retro-panel {
+  background: #000022;
+  border: 4px solid #4444AA;
+  box-shadow: 
+    inset 2px 2px 0 #6666CC,
+    inset -2px -2px 0 #222266;
+  padding: 12px;
+}
+
+/* Retro text effects */
+.retro-text-glow {
+  text-shadow: 0 0 4px currentColor;
+}
+
+.retro-text-shadow {
+  text-shadow: 2px 2px 0 #000000;
+}
+
+/* Retro scanline effect (optional CSS version) */
+.retro-scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+/* Color palette utilities */
+.retro-bg-dark { background-color: #000022; }
+.retro-bg-mid { background-color: #001144; }
+.retro-text-primary { color: #FFFFFF; }
+.retro-text-secondary { color: #AAAAAA; }
+.retro-text-highlight { color: #FFFF00; }
+.retro-border { border-color: #4444AA; }
+
+/* Arcade title animation */
+@keyframes retro-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.retro-blink {
+  animation: retro-blink 1s step-end infinite;
+}
+
+@keyframes retro-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.retro-pulse {
+  animation: retro-pulse 2s ease-in-out infinite;
+}
